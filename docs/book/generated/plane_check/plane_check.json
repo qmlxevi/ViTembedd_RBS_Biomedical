@@ -1,0 +1,25 @@
+{
+  "n_cubes": 681,
+  "cube_shape": [
+    32,
+    32,
+    32
+  ],
+  "slice_index": 16,
+  "metadata": "infoNodul681.xlsx (working directory)",
+  "cubes": "../cubes_selected",
+  "raw_slices": {
+    "axial": 681,
+    "sagittal": 681,
+    "coronal": 681
+  },
+  "images": {
+    "axial": 681,
+    "sagittal": 681,
+    "coronal": 681,
+    "axial+sagittal": 681,
+    "axial+coronal": 681,
+    "sagittal+coronal": 681,
+    "axial+sagittal+coronal": 681
+  }
+}

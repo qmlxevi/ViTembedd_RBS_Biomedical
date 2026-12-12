@@ -31,7 +31,34 @@ datadirectory/
 
 ---
 
-## Steps to Access the Data
+## Using the data with the package
+
+Place the cubes next to the metadata file, in this folder:
+```
+data/
+├── infoNodul681.xlsx
+└── cubes_selected/        # 681 files <idop>.npy, 32 x 32 x 32, 8-bit
+```
+Then, from the repository root:
+```bash
+qopc inspect-data --config configs/paper_vit1.yaml   # what was found, model inputs, plane cuts
+qopc run          --config configs/paper_vit1.yaml   # the article's pipeline
+```
+The columns used are `id` (`<SeriesInstanceUID>_nod<k>`: nodules of the same CT series are kept on the
+same side of every split), `malign` (label), `idop` (file name) and `lois` (quality flag;
+`data.quality_only: true` keeps the 328 nodules with `lois = 1`).
+
+The planes are the central slices of the cube:
+
+| plane | `np.transpose(cube, T)[16, :, :]` | equivalent |
+|---|---|---|
+| axial | `T = (0, 1, 2)` | `cube[16, :, :]` |
+| sagittal | `T = (1, 0, 2)` | `cube[:, 16, :]` |
+| coronal | `T = (2, 0, 1)` | `cube[:, :, 16]` |
+
+---
+
+## Steps to Access the Data (plain NumPy)
 
 ### 1. Load Metadata
 First, read the metadata file to access information about the nodules:
@@ -116,3 +143,16 @@ Output:
 ---
 
 
+
+## Source and terms of use
+The cubes are cut from CT scans of the public **LIDC-IDRI** collection of The Cancer Imaging
+Archive (TCIA), which is distributed under the Creative Commons Attribution 3.0 licence (CC BY 3.0).
+If you use them, follow the TCIA data usage policy and cite:
+
+- S. G. Armato III et al., *The Lung Image Database Consortium (LIDC) and Image Database Resource
+  Initiative (IDRI): a completed reference database of lung nodules on CT scans*, Medical Physics
+  38(2):915–931, 2011. https://doi.org/10.1118/1.3528204
+- *Data From LIDC-IDRI* [Data set], The Cancer Imaging Archive, 2015.
+  https://doi.org/10.7937/K9/TCIA.2015.LO9QL9SX
+
+The MIT licence of this repository covers the code, not these data.
